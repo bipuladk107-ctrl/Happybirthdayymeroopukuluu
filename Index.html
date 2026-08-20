@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Wifeee on Her Birthday ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #d81b60;
+            --pink: #f48fb1;
+            --pink-light: #fce4ec;
+            --pink-pale: #fff0f5;
+            --text-dark: #5d3a4a;
+            --gold: #ffd700;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-strong: 0 20px 50px rgba(216, 27, 96, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #0d0d2b, #1a1a3e, #2d1b4e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Animated night sky overlay */
+        .sky-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 70%),
+                        radial-gradient(ellipse at 20% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating hearts */
+        .heart-float {
+            position: fixed;
+            font-size: 1.2rem;
+            color: rgba(233, 30, 99, 0.6);
+            pointer-events: none;
+            z-index: 1;
+            animation: floatHeart 10s infinite ease-in-out;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Main card */
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            max-width: 600px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            position: relative;
+            z-index: 2;
+            min-height: 85vh;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            animation: screenIn 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 0.5rem 0;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes screenIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h1, h2 {
+            font-family: 'Marck Script', cursive;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 1.2rem;
+            font-weight: 400;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+        h1 { font-size: 2.8rem; line-height: 1.2; }
+        h2 { font-size: 2.2rem; line-height: 1.3; }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #f0e6f6;
+            text-align: center;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+        }
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-3px);
+        }
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1.5rem;
+            gap: 1rem;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: #fff;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        /* Wish sky */
+        .wish-sky {
+            position: relative;
+            width: 100%;
+            height: 60%;
+            min-height: 300px;
+            cursor: pointer;
+            border-radius: 2rem;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 80%, #2a1f4d 0%, #0d0d2b 100%);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.6);
+            margin-bottom: 1rem;
+        }
+        .wish-sky .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 20% 30%, white, transparent),
+                              radial-gradient(1px 1px at 70% 60%, white, transparent),
+                              radial-gradient(1px 1px at 40% 80%, white, transparent),
+                              radial-gradient(2px 2px at 90% 20%, white, transparent);
+            background-size: 200px 200px;
+            animation: starMove 20s linear infinite;
+        }
+        @keyframes starMove {
+            0% { background-position: 0 0; }
+            100% { background-position: -200px -200px; }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(to right, rgba(255,255,255,0.8), transparent);
+            transform: rotate(-45deg);
+            animation: shoot 1s ease-out forwards;
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes shoot {
+            0% { opacity: 1; transform: translate(0, 0) rotate(-45deg); }
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-300px, 300px) rotate(-45deg); }
+        }
+
+        .wish-message {
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 1s;
+            white-space: nowrap;
+        }
+        .wish-message.show {
+            opacity: 1;
+        }
+
+        /* Letter slides */
+        .letter-slide {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: var(--shadow-soft);
+            text-align: left;
+        }
+        .letter-slide p {
+            text-align: left;
+            color: #f5e6fa;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #fff;
+            font-family: 'Marck Script', cursive;
+        }
+
+        .celebration {
+            text-align: center;
+        }
+        .heart-beat {
+            font-size: 4rem;
+            animation: beat 1s infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            70% { transform: scale(1.1); }
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 20px;
+            background: #f44336;
+            z-index: 5;
+            animation: confettiFall 3s forwards;
+            border-radius: 2px;
+            pointer-events: none;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(0.8); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 1.8rem 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            p { font-size: 0.95rem; }
+            .letter-slide { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated background layers -->
+    <div class="sky-overlay"></div>
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Floating hearts will be added by JS -->
+
+    <div class="card">
+        <!-- SCREEN 0: INTRO -->
+        <div class="screen active" id="screen-intro">
+            <h1>Happy Birthday,<br>My Dearest Wifeee ❤️</h1>
+            <p style="margin-top:1rem;">For the most beautiful soul I know,<br>on this very special day.</p>
+            <div class="nav-buttons" style="justify-content:center; margin-top:2rem;">
+                <button class="btn" onclick="showScreen('screen-wish')">Make a Wish 🌟</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 1: WISH -->
+        <div class="screen" id="screen-wish">
+            <h2>Make a Wish, My Love</h2>
+            <p>Tap the sky to send your wish to the stars</p>
+            <div class="wish-sky" id="wishSky">
+                <div class="stars"></div>
+                <div class="wish-message" id="wishMessage">Your wish is being carried to heaven... ✨</div>
+            </div>
+            <p style="font-size:0.85rem; opacity:0.8;">(Tap anywhere inside the sky)</p>
+        </div>
+
+        <!-- SCREEN 2: LETTER PART 1 -->
+        <div class="screen" id="screen-letter1">
+            <h2>My Dearest Wifeee</h2>
+            <div class="letter-slide">
+                <p>My Dearest wifeee, my goddess, my everything — Happy Birthday, my love. Today, your mom, brother, and father will celebrate the day you were born, but I, my pukuu, will celebrate something far more personal: the day my soul finally found its other half, the day heaven carved out its most precious piece and placed it gently into this world, trusting that one day I would find you, babyyy. And somehow, impossibly, you chose me back. Simran, I've been thinking about what it means to love someone the way I love you, mutuu. It's not the kind of love that lives in movie endings; it's the kind that settles into the quiet corners of my every day, at the very bottom of my heart. It's the kind that makes you smile at your phone in the middle of nowhere, babyyy. It's the kind that turns a simple kiss into a sacred ritual. That's what you've given me, pukuu — a love so real that even silence feels like conversation, and when our eyes meet, damn babyyy, I'm so in love with you.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn" onclick="showScreen('screen-wish')">← Back</button>
+                <button class="btn" onclick="showScreen('screen-letter2')">Next →</button>
+            </div>
+            <div class="dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: LETTER PART 2 -->
+        <div class="screen" id="screen-letter2">
+            <h2>If I Were With You</h2>
+            <div class="letter-slide">
+                <p>If I were with you today, babyyy, I would have shown up exactly at 12:00 with arms full of roses — not just one bouquet, I would've bought enough to fill every corner of your room, because one bouquet could never hold all the love I carry for you, pukuu. I would have brought you the softest, sweetest cake, the kind that matches your sweetness, and we would have fed each other bites until it was all over our faces, on both our noses. We would have laughed until our stomachs hurt — happy laughs — and I would have held your face between my palms and kissed you so gently that you'd forget everything at that moment. You need to understand something, mero mutuu: you didn't just walk into my life, babyyy. You are my life. You took my ordinary days and painted them with colors. You made me believe in things I had stopped hoping for. You became the reason I want to wake up earlier, work harder, love deeper. You are not just my wifeee; you are the answer to every prayer I was afraid to speak out loud, babyyy.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn" onclick="showScreen('screen-letter1')">← Back</button>
+                <button class="btn" onclick="showScreen('screen-letter3')">Next →</button>
+            </div>
+            <div class="dots">
+                <span class="dot"></span>
+                <span class="dot active"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: LETTER PART 3 -->
+        <div class="screen" id="screen-letter3">
+            <h2>My Everything</h2>
+            <div class="letter-slide">
+                <p>I love the way you love me, Simran — without hesitation, without conditions, without keeping any grudges. You hold me through my storms and never once complain about getting wet, babyyy. You see the messy parts of me and you make me feel like I'm worthy of your gentleness, even when I'm at my worst. That kind of love doesn't come around often, pukuu. That kind of love is once in a lifetime, and I get to call it mine. What a privilege, mutuu. Happy birthday, my sweet girl. May this year bring you everything your heart has been quietly wishing for, and may you always remember, through every high and every low, that you are deeply, madly, unconditionally loved — not just today, but every single day that follows after this.</p>
+                <p class="signature">Your hubby, your child, your home, and your eternal lover ❤️</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn" onclick="showScreen('screen-letter2')">← Back</button>
+                <button class="btn" onclick="celebrate()">Celebrate 🎉</button>
+            </div>
+            <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot active"></span>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: CELEBRATION -->
+        <div class="screen" id="screen-celebration">
+            <div class="celebration">
+                <div class="heart-beat">❤️</div>
+                <h1 style="margin-top:1rem;">Happy Birthday,<br>My Pukuu</h1>
+                <p style="font-size:1.1rem;">You are deeply, madly, unconditionally loved.<br>Today and always.</p>
+                <button class="btn" style="margin-top:2rem;" onclick="restart()">Start Again 🌹</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create background stars
+        function createBackgroundStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+        createBackgroundStars();
+
+        // Floating hearts
+        function createFloatingHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 15000);
+        }
+        setInterval(createFloatingHearts, 800);
+        for (let i = 0; i < 5; i++) setTimeout(createFloatingHearts, i * 200);
+
+        // Screen management
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Wish sky interaction
+        document.getElementById('wishSky').addEventListener('click', function(e) {
+            const sky = this;
+            // Create shooting stars
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                star.style.left = (Math.random() * 80 + 10) + '%';
+                star.style.top = (Math.random() * 40 + 10) + '%';
+                star.style.animationDelay = (i * 0.1) + 's';
+                sky.appendChild(star);
+                setTimeout(() => star.remove(), 1500);
+            }
+            // Show wish message
+            const msg = document.getElementById('wishMessage');
+            msg.classList.add('show');
+            // After delay, go to first letter
+            setTimeout(() => showScreen('screen-letter1'), 2000);
+        });
+
+        // Celebration confetti
+        function celebrate() {
+            launchConfetti();
+            showScreen('screen-celebration');
+        }
+
+        function launchConfetti() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#3f51b5', '#03a9f4', '#4caf50', '#ffeb3b', '#ff9800', '#ff5722', '#cddc39', '#ffd700'];
+            for (let i = 0; i < 200; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 14 + 8) + 'px';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function restart() {
+            // Reset wish message and any leftover stars
+            document.getElementById('wishMessage').classList.remove('show');
+            document.querySelectorAll('.shooting-star').forEach(s => s.remove());
+            showScreen('screen-intro');
+        }
+    </script>
+</body>
+</html>
